@@ -8,6 +8,7 @@ import com.cdielts.writing.entity.User;
 import com.cdielts.writing.repository.UserRepository;
 import com.cdielts.writing.security.JwtUtil;
 import com.cdielts.writing.service.CustomUserDetailsService;
+import com.cdielts.writing.service.UserServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -24,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class AuthController {
     //constructor injection with lombok
-    private final UserRepository userRepository;
+    private final UserServiceImpl userService;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authManager;
     private final JwtUtil jwtUtil;
@@ -35,12 +36,7 @@ public class AuthController {
     //register
     @PostMapping("/register")
     public ResponseEntity<String> register(@RequestBody RegisterRequest request){
-        User user = new User();
-        user.setName(request.getName());                        // ✅ add this — it's NOT NULL in DB
-        user.setUsername(request.getUsername());
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setUserRole(Role.valueOf(request.getRole()));                            // ✅ was Role.valueOf("ROLE_USER")
-        userRepository.save(user);
+        userService.createUser(request);
 
         return ResponseEntity.ok("User registered successfully");
 

@@ -40,9 +40,9 @@ public class User implements UserDetails {
 
     public User() {}
 
-    public User(String name, String phoneNumber, Role userRole, String password) {
+    public User(String name, String userName, Role userRole, String password) {
         this.name = name;
-        this.username = phoneNumber;
+        this.username = userName;
         this.userRole = userRole;
         this.password = password;
     }

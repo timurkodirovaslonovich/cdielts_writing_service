@@ -1,8 +1,10 @@
 package com.cdielts.writing.service;
 
 
+import com.cdielts.writing.Dto.RegisterRequest;
 import com.cdielts.writing.Dto.UserRequestDto;
 import com.cdielts.writing.Dto.UserResponseDto;
+import com.cdielts.writing.entity.Role;
 import com.cdielts.writing.entity.User;
 import com.cdielts.writing.repository.UserRepository;
 import org.springframework.stereotype.Service;
@@ -21,7 +23,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponseDto getUserById(UUID id) {
         return userRepository.findById(id).map(this::toDto).orElseThrow(() ->
-            new NoSuchElementException("User with id " + id + " not found")
+            new NoSuchElementException("User with id " + id + " not found")csdf
         );
     }
 
@@ -31,14 +33,14 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserResponseDto createUser(UserRequestDto request) {
-        if (userRepository.existsByUsername(request.getUserName())) {
-            throw new RuntimeException(request.getUserName() + " already exists");
+    public UserResponseDto createUser(RegisterRequest request) {
+        if (userRepository.existsByUsername(request.getUsername())) {
+            throw new RuntimeException(request.getUsername() + " already exists");
         } else {
             User user = new User(
                     request.getName(),
-                    request.getUserName(),
-                    request.getRole(),
+                    request.getUsername(),
+                    Role.valueOf(request.getRole().toUpperCase()),
                     request.getPassword()
             );
             userRepository.save(user);

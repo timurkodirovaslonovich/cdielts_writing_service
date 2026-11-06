@@ -1,5 +1,6 @@
 package com.cdielts.writing.service;
 
+import com.cdielts.writing.Dto.RegisterRequest;
 import com.cdielts.writing.Dto.UserRequestDto;
 import com.cdielts.writing.Dto.UserResponseDto;
 import com.cdielts.writing.entity.User;
@@ -11,7 +12,7 @@ public interface UserService {
 
     UserResponseDto getUserById(UUID id);
     List<UserResponseDto> getAllUsers();
-    UserResponseDto createUser(UserRequestDto request);
+    UserResponseDto createUser(RegisterRequest request);
 
     UserResponseDto toDto(User user);
 }
