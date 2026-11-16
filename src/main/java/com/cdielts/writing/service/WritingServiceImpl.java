@@ -8,9 +8,15 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+
+
+
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
+
+
+
 
 
 @Service
@@ -32,18 +38,31 @@ public class WritingServiceImpl implements WritingService{
         return writingRepository.findAll().stream().map(this::toDto).toList();
     }
 
+
+
+
     @Override
     public WritingResponseDto addWriting(WritingRequestDto writing) {
         Writing newWriting = new Writing(
                 writing.getPassage1(),
                 writing.getPassage2()
         );
-        return null;
+
+
+
+        writingRepository.save(newWriting);
+        return toDto(newWriting);
     }
+
+
+
 
     @Override
     public ResponseEntity<String> deleteWritingById(UUID uuid) {
-        return null;
+        if(writingRepository.existsById(uuid)) {
+            writingRepository.deleteById(uuid);
+        } else throw new NoSuchElementException("Writing with id " + uuid + " not found");
+        return ResponseEntity.ok("DELETED writing with id " + uuid);
     }
 
     @Override
