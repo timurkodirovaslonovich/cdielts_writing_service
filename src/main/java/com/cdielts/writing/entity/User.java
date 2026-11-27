@@ -12,6 +12,11 @@ import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 
+
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+
 @Entity
 @Table(name = "users")
 public class User implements UserDetails {
@@ -33,20 +38,37 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private String password;
 
+    // One student -> Many scores
+    @JsonIgnore
     @OneToMany(mappedBy = "user")
     private List<Score> scores = new ArrayList<>();
 
+    // One student -> Many answers
+    @JsonIgnore
+    @OneToMany(mappedBy = "user")
+    private List<Answer> answers = new ArrayList<>();
+
+    // One admin -> Many writings
+    @JsonIgnore
+    @OneToMany(mappedBy = "createdBy")
+    private List<Writing> createdWritings = new ArrayList<>();
 
 
     public User() {}
 
-    public User(String name, String userName, Role userRole, String password) {
+    public User(
+            String name,
+            String username,
+            Role userRole,
+            String password
+    ) {
         this.name = name;
-        this.username = userName;
+        this.username = username;
         this.userRole = userRole;
         this.password = password;
     }
 
+    // Getters and Setters
 
     public UUID getUuid() {
         return uuid;
@@ -64,13 +86,13 @@ public class User implements UserDetails {
         this.name = name;
     }
 
-    public String getusername() {
-     return username;
+    @Override
+    public String getUsername() {
+        return username;
+    }
 
-}
-
-    public void setUsername(String phoneNumber) {
-        this.username = phoneNumber;
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public Role getUserRole() {
@@ -82,6 +104,7 @@ public class User implements UserDetails {
     }
 
     @Override
+    @JsonIgnore
     public String getPassword() {
         return password;
     }
@@ -98,16 +121,36 @@ public class User implements UserDetails {
         this.scores = scores;
     }
 
-    @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(
-                new SimpleGrantedAuthority("ROLE_" + userRole.name())
-        );
+    public List<Answer> getAnswers() {
+        return answers;
     }
 
+    public void setAnswers(List<Answer> answers) {
+        this.answers = answers;
+    }
+
+    public List<Writing> getCreatedWritings() {
+        return createdWritings;
+    }
+
+    public void setCreatedWritings(
+            List<Writing> createdWritings
+    ) {
+        this.createdWritings = createdWritings;
+    }
+
+    // Spring Security
+
     @Override
-    public String getUsername() {
-        return username;
+    @JsonIgnore
+    public Collection<? extends GrantedAuthority>
+    getAuthorities() {
+
+        return List.of(
+                new SimpleGrantedAuthority(
+                        "ROLE_" + userRole.name()
+                )
+        );
     }
 
     @Override

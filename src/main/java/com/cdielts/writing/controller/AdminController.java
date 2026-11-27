@@ -3,8 +3,6 @@ package com.cdielts.writing.controller;
 
 import com.cdielts.writing.Dto.UserResponseDto;
 import com.cdielts.writing.Dto.WritingRequestDto;
-import com.cdielts.writing.entity.Writing;
-import com.cdielts.writing.repository.WritingRepository;
 import com.cdielts.writing.service.UserServiceImpl;
 import com.cdielts.writing.service.WritingServiceImpl;
 import io.swagger.v3.oas.annotations.Operation;

@@ -1,6 +1,7 @@
+
 package com.cdielts.writing.entity;
 
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -8,23 +9,43 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
+@Table(name = "writings")
 public class Writing {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID uuid;
 
-    @Column(name = "passage_1", nullable = false)
-    private String passage1;
+    @Column(columnDefinition = "TEXT")
+    private String text1;
 
-    @Column(name = "passage_2", nullable = false)
-    private String passage2;
+    @Column(columnDefinition = "TEXT")
+    private String text2;
+
+    // Many writings -> One admin
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(
+            name = "created_by",
+            nullable = false
+    )
+    private User createdBy;
+
+    // One writing -> Many answers
+    @JsonIgnore
+    @OneToMany(mappedBy = "writing")
+    private List<Answer> answers = new ArrayList<>();
 
 
-    public Writing(String passage1, String passage2) {
-        this.passage1 = passage1;
-        this.passage2 = passage2;
+    public Writing() {}
 
+    public Writing(
+            String text1,
+            String text2,
+            User createdBy
+    ) {
+        this.text1 = text1;
+        this.text2 = text2;
+        this.createdBy = createdBy;
     }
 
     public UUID getUuid() {
@@ -35,22 +56,35 @@ public class Writing {
         this.uuid = uuid;
     }
 
-    public String getPassage1() {
-        return passage1;
+    public String getText1() {
+        return text1;
     }
 
-    public void setPassage1(String passage1) {
-        this.passage1 = passage1;
+    public void setText1(String text1) {
+        this.text1 = text1;
     }
 
-    public String getPassage2() {
-        return passage2;
+    public String getText2() {
+        return text2;
     }
 
-    public void setPassage2(String passage2) {
-        this.passage2 = passage2;
+    public void setText2(String text2) {
+        this.text2 = text2;
     }
 
+    public User getCreatedBy() {
+        return createdBy;
+    }
 
-   
+    public void setCreatedBy(User createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public List<Answer> getAnswers() {
+        return answers;
+    }
+
+    public void setAnswers(List<Answer> answers) {
+        this.answers = answers;
+    }
 }

@@ -2,7 +2,7 @@ package com.cdielts.writing.configuration;
 
 
 import com.cdielts.writing.security.JwtAuthFilter;
-import com.cdielts.writing.service.CustomUserDetailsService;
+import com.cdielts.writing.service.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
