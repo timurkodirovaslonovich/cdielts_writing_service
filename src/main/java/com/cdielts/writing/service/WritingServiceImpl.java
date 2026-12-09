@@ -9,7 +9,6 @@ import com.cdielts.writing.repository.UserRepository;
 import com.cdielts.writing.repository.WritingRepository;
 
 import lombok.RequiredArgsConstructor;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -80,8 +79,8 @@ public class WritingServiceImpl implements WritingService {
 
         // Create new writing and assign its creator
         Writing newWriting = new Writing(
-                writing.getPassage1(),
-                writing.getPassage2(),
+                writing.getText1(),
+                writing.getText2(),
                 admin
         );
 

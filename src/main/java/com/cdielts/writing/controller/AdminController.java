@@ -44,7 +44,7 @@ public class AdminController {
 
     @PostMapping("/addWriting")
     ResponseEntity<String> addWriting(@RequestBody WritingRequestDto writing) {
-        WritingRequestDto newWriting = new WritingRequestDto(writing.getPassage1(), writing.getPassage2());
+        WritingRequestDto newWriting = new WritingRequestDto(writing.getText1(), writing.getText2());
 
 
 
